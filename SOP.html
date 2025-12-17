@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SASP Cadet Training Guide</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Roboto:wght@400;500;700&display=swap');
+
+        :root {
+            --font-family-display: 'Orbitron', sans-serif;
+            --font-weight-display: 700;
+            --font-family-content: 'Roboto', sans-serif;
+            --font-weight-content: 400;
+            --font-size-content: 16px;
+            --line-height-content: 1.5;
+        }
+
+        body.theme-dark {
+            --color-bg-base: #0a0e27;
+            --color-bg-elevated: #000000;
+            --color-bg-surface: #1a1f3a;
+            --color-bg-muted: #2d3561;
+            --color-text-primary: #e0e7ff;
+            --color-text-secondary: #c7d2fe;
+            --color-text-muted: #818cf8;
+            --color-text-accent: #60a5fa;
+            --color-primary: #3b82f6;
+            --color-primary-foreground: #0a0e27;
+            --color-accent: #f43f5e;
+            --color-success: #10b981;
+            --color-warning: #f59e0b;
+            --shadow-glow: 0 0 40px rgba(59, 130, 243, 0.4), 0 0 80px rgba(96, 165, 250, 0.2);
+            --shadow-glow-red: 0 0 30px rgba(244, 63, 94, 0.3);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-family-content);
+            font-weight: var(--font-weight-content);
+            font-size: var(--font-size-content);
+            line-height: var(--line-height-content);
+            overflow-x: hidden;
+            background: linear-gradient(135deg, #0a0e27 0%, #1a1f3a 100%);
+        }
+
+        .slide {
+            width: 960px;
+            height: 540px;
+            margin: 0 auto 20px;
+            display: flex;
+            flex-shrink: 0;
+            position: relative;
+            overflow: hidden;
+            border: 3px solid #3b82f6;
+            box-shadow: 0 0 40px rgba(59, 130, 243, 0.4), 0 0 80px rgba(96, 165, 250, 0.2), inset 0 0 30px rgba(59, 130, 243, 0.1);
+            background: linear-gradient(135deg, #0a0e27 0%, #1a1f3a 50%, #2d3561 100%);
+            animation: slideGlow 6s ease-in-out infinite;
+        }
+
+        @keyframes slideGlow {
+            0%, 100% { box-shadow: 0 0 40px rgba(59, 130, 243, 0.4), 0 0 80px rgba(96, 165, 250, 0.2), inset 0 0 30px rgba(59, 130, 243, 0.1); }
+            50% { box-shadow: 0 0 60px rgba(59, 130, 243, 0.5), 0 0 120px rgba(96, 165, 250, 0.3), inset 0 0 40px rgba(59, 130, 243, 0.15); }
+        }
+
+        .row { flex-direction: row; }
+        .col { flex-direction: column; }
+        .center {
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+        .space-between { justify-content: space-between; }
+        .items-center { align-items: center; }
+        .items-start { align-items: flex-start; }
+        .fill-width { flex: 1; }
+        .fill-height { flex: 1; display: flex; flex-direction: column; }
+
+        .gap-sm { gap: 0.5rem; }
+        .gap-md { gap: 1rem; }
+        .gap-lg { gap: 1.5rem; }
+        .gap-xl { gap: 2rem; }
+
+        .p-4 { padding: 1rem; }
+        .p-6 { padding: 1.5rem; }
+        .p-8 { padding: 2rem; }
+        .p-12 { padding: 3rem; }
+        .p-16 { padding: 4rem; }
+
+        .mb-2 { margin-bottom: 0.5rem; }
+        .mb-4 { margin-bottom: 1rem; }
+        .mb-6 { margin-bottom: 1.5rem; }
+        .mb-8 { margin-bottom: 2rem; }
+        .mb-12 { margin-bottom: 3rem; }
+
+        .mt-2 { margin-top: 0.5rem; }
+        .mt-4 { margin-top: 1rem; }
+        .mt-6 { margin-top: 1.5rem; }
+        .mt-8 { margin-top: 2rem; }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: var(--font-family-display);
+            font-weight: var(--font-weight-display);
+            line-height: 1.2;
+            margin: 0;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            background: linear-gradient(135deg, #60a5fa 0%, #3b82f6 50%, #2563eb 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        h1 { font-size: 3rem; filter: drop-shadow(0 0 20px rgba(59, 130, 243, 0.6)); }
+        h2 { font-size: 2.25rem; filter: drop-shadow(0 0 15px rgba(96, 165, 250, 0.5)); }
+        h3 { font-size: 1.75rem; }
+        h4 { font-size: 1.5rem; }
+        h5 { font-size: 1.25rem; }
+
+        .text-6xl { font-size: 3.75rem; }
+        .text-5xl { font-size: 3rem; }
+        .text-4xl { font-size: 2.25rem; }
+        .text-3xl { font-size: 1.875rem; }
+        .text-2xl { font-size: 1.5rem; }
+        .text-xl { font-size: 1.25rem; }
+        .text-lg { font-size: 1.125rem; }
+        .text-base { font-size: 1rem; }
+        .text-sm { font-size: 0.875rem; }
+
+        .font-bold { font-weight: 700; }
+        .font-semibold { font-weight: 600; }
+        .font-medium { font-weight: 500; }
+        .font-normal { font-weight: 400; }
+
+        .text-center { text-align: center; }
+        .text-left { text-align: left; }
+
+        .opacity-90 { opacity: 0.9; }
+        .opacity-80 { opacity: 0.8; }
+        .opacity-70 { opacity: 0.7; }
+        .opacity-60 { opacity: 0.6; }
+
+        ul, ol {
+            margin-left: 2rem;
+            line-height: 1.9;
+        }
+
+        ul li { list-style: none; position: relative; padding-left: 2rem; }
+        ul li:before { 
+            content: "▸"; 
+            color: #60a5fa; 
+            position: absolute; 
+            left: 0; 
+            font-weight: bold;
+            font-size: 1.2rem;
+            filter: drop-shadow(0 0 4px rgba(96, 165, 250, 0.5));
+        }
+        ol li { list-style: decimal; color: #3b82f6; }
+        li { margin-bottom: 0.9rem; }
+        li:last-child { margin-bottom: 0; }
+
+        .card-rect {
+            padding: 2rem;
+            background: linear-gradient(135deg, rgba(26, 31, 58, 0.8) 0%, rgba(45, 53, 97, 0.8) 100%);
+            border: 2px solid #3b82f6;
+            border-radius: 16px;
+            box-shadow: 0 12px 48px rgba(59, 130, 243, 0.25), inset 0 0 25px rgba(59, 130, 243, 0.08);
+            backdrop-filter: blur(15px);
+            transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card-rect::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle, rgba(96, 165, 250, 0.1) 0%, transparent 70%);
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .card-rect:hover {
+            border-color: #60a5fa;
+            box-shadow: 0 20px 60px rgba(96, 165, 250, 0.4), inset 0 0 30px rgba(96, 165, 250, 0.15);
+            transform: translateY(-8px) scale(1.02);
+        }
+
+        .card-rect:hover::before {
+            opacity: 1;
+        }
+
+        p { margin: 0 0 1rem 0; }
+
+        .badge {
+            display: inline-block;
+            background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+            color: #fff;
+            padding: 0.6rem 1.2rem;
+            border-radius: 25px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 1rem;
+            box-shadow: 0 4px 20px rgba(59, 130, 243, 0.3);
+            border: 1px solid rgba(96, 165, 250, 0.4);
+        }
+
+        .badge-accent {
+            background: linear-gradient(135deg, #f43f5e 0%, #e11d48 100%);
+            box-shadow: 0 4px 20px rgba(244, 63, 94, 0.3);
+        }
+
+        .divider {
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #3b82f6 20%, #60a5fa 50%, #3b82f6 80%, transparent);
+            margin: 1.5rem 0;
+            box-shadow: 0 0 15px rgba(59, 130, 243, 0.4);
+        }
+
+        .accent-line {
+            height: 3px;
+            width: 80px;
+            background: linear-gradient(90deg, #3b82f6, #60a5fa, #3b82f6);
+            margin: 0.5rem auto;
+            box-shadow: 0 0 10px rgba(96, 165, 250, 0.6);
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+            width: 100%;
+        }
+
+        .stat-box {
+            background: linear-gradient(135deg, rgba(59, 130, 243, 0.1) 0%, rgba(96, 165, 250, 0.05) 100%);
+            border-left: 4px solid #3b82f6;
+            padding: 1.5rem;
+            border-radius: 8px;
+        }
+
+        .section-title {
+            position: relative;
+            padding-bottom: 1rem;
+            margin-bottom: 1.5rem;
+            border-bottom: 2px solid #3b82f6;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 100px;
+            height: 2px;
+            background: #f43f5e;
+        }
+    </style>
+</head>
+<body class="theme-dark">
+
+    <!-- Slide 1: Title Slide -->
+    <section class="slide p-16 col center" style="background: linear-gradient(135deg, #000000 0%, #0a0e27 50%, #1a1f3a 100%); color: #e0e7ff; position: relative;">
+        <div style="position: absolute; top: 0; right: 0; width: 300px; height: 300px; background: radial-gradient(circle, rgba(59, 130, 243, 0.15) 0%, transparent 70%); border-radius: 50%;"></div>
+        <div style="position: absolute; bottom: 0; left: 0; width: 250px; height: 250px; background: radial-gradient(circle, rgba(244, 63, 94, 0.1) 0%, transparent 70%); border-radius: 50%;"></div>
+        <div style="position: relative; z-index: 1;">
+            <h1 class="text-6xl mb-4" style="color: #60a5fa; font-size: 4rem;">SAN ANDREAS STATE POLICE</h1>
+            <div class="accent-line" style="margin-bottom: 2rem;"></div>
+            <h2 class="text-3xl mb-8" style="color: #c7d2fe;">CADET TRAINING GUIDE</h2>
+            <p class="text-xl" style="color: #c7d2fe; font-weight: 500; margin: 1rem 0;">S.A.L.E Training - Day 1 Sessions</p>
+            <div class="divider"></div>
+            <p class="text-sm mt-8" style="color: #818cf8;">Serving Since 1887 • Department of Public Safety</p>
+            <p class="text-sm" style="color: #f43f5e; margin-top: 2rem; font-weight: 600;">CREATED BY CHRIS REDFIELD</p>
+        </div>
+    </section>
+
+    <!-- Slide 2: Department Values -->
+    <section class="slide p-16 col" style="background: linear-gradient(135deg, #0a0e27 0%, #1a1f3a 50%, #2d3561 100%); color: #e0e7ff; position: relative;">
+        <div style="position: absolute; top: 20px; right: 20px; width: 200px; height: 200px; background: radial-gradient(circle, rgba(96, 165, 250, 0.1) 0%, transparent 70%); border-radius: 50%;"></div>
+        <div class="badge">CORE VALUES</div>
+        <h2 class="mb-6 section-title" style="background: linear-gradient(135deg, #60a5fa 0%, #3b82f6 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; border: none; padding: 0;">DEPARTMENTAL PRINCIPLES</h2>
+        <div class="fill-height">
+            <ul class="text-lg" style="color: #c7d2fe;">
+                <li><strong style="color: #60a5fa;">★ Fairness</strong> - Impartial and just treatment for all citizens</li>
+                <li><strong style="color: #60a5fa;">★ Professionalism</strong> - Highest standards of conduct at all times</li>
+                <li><strong style="color: #60a5fa;">★ Commitment</strong> - Dedicated service to public safety</li>
+                <li><strong style="color: #60a5fa;">★ Accountability</strong> - Full responsibility for all actions</li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- Slide 3: Departmental Structure -->
+    <section class="slide p-16 col" style="background-color: #0f172a; color: #f1f5f9;">
+        <h2 class="mb-8" style="color: #38bdf8;">Departmental Structure</h2>
+        <div class="row gap-lg fill-height">
+            <div class="fill-width" style="background-color: #1e293b; color: #f1f5f9; padding: 2rem; border-radius: 8px;">
+                <h3 style="color: #38bdf8;">LOS SANTOS</h3>
+                <p style="color: #cbd5e1;"><strong>LSPD</strong> - Los Santos Police Department</p>
+                <p style="color: #cbd5e1;"><strong>BCSO</strong> - Blaine County Sheriff's Office</p>
+            </div>
+            <div class="fill-width" style="background-color: #1e293b; color: #f1f5f9; padding: 2rem; border-radius: 8px;">
+                <h3 style="color: #38bdf8;">SAN ANDREAS</h3>
+                <p style="color: #cbd5e1;"><strong>SASPR</strong> - State Park Ranger</p>
+                <p style="color: #cbd5e1;"><strong>DOC</strong> - Department of Corrections</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Slide 4: Chain of Command -->
+    <section class="slide p-16 col" style="background-color: #0f172a; color: #f1f5f9;">
+        <h2 class="mb-6" style="color: #38bdf8;">Chain of Command</h2>
+        <div class="fill-height">
+            <ul class="text-lg" style="color: #cbd5e1;">
+                <li>Defines rank structure and area of accountability</li>
+                <li>Provides path to escalate questions and concerns</li>
+                <li>Breaking chain of command leads to disciplinary action</li>
+                <li>Some members have 'Open Door Policy' for accessible guidance</li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- Slide 5: Levels of Force -->
+    <section class="slide p-16 col" style="background-color: #0f172a; color: #f1f5f9;">
+        <h2 class="mb-6" style="color: #38bdf8;">Continuum of Force</h2>
+        <div class="fill-height">
+            <ul class="text-lg" style="color: #cbd5e1;">
+                <li><strong style="color: #38bdf8;">1. Uniform Presence</strong> - Deterrence through authority</li>
+                <li><strong style="color: #38bdf8;">2. Verbal Communication</strong> - De-escalation through dialogue</li>
+                <li><strong style="color: #38bdf8;">3. Non-Weapon Strategies</strong> - Hand-to-hand combat when necessary</li>
+                <li><strong style="color: #38bdf8;">4. Non-Lethal Weapons</strong> - Tasers, batons with prior warning</li>
+                <li><strong style="color: #38bdf8;">5. Deadly Force</strong> - Only when imminent danger exists</li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- Slide 6: Use of Force -->
+    <section class="slide p-16 col" style="background-color: #0f172a; color: #f1f5f9;">
+        <h2 class="mb-4" style="color: #38bdf8;">Use of Force Guidelines</h2>
+        <p class="text-lg mb-6" style="color: #cbd5e1;">Amount of effort required to compel compliance, establish control, or protect yourself or others</p>
+        <ul class="text-lg" style="color: #cbd5e1;">
+            <li>Only necessary force in any scenario</li>
+            <li>Never use lethal force against moving vehicles - use spike strips or PIT maneuvers first</li>
+            <li>Warn subjects before using/increasing force</li>
+            <li>Give time for suspect to surrender before resorting to force</li>
+        </ul>
+    </section>
+
+    <!-- Slide 7: Radio Policy -->
+    <section class="slide p-16 col" style="background-color: #0f172a; color: #f1f5f9;">
+        <h2 class="mb-6" style="color: #38bdf8;">Radio Communications</h2>
+        <div class="fill-height">
+            <ul class="text-lg" style="color: #cbd5e1;">
+                <li>Primary frequency is Radio 1, EMS on Radio 2</li>
+                <li>Call out patrol status and responding calls</li>
+                <li>Keep transmissions professional, clear, and concise</li>
+                <li>Use formal messages with proper formatting</li>
+                <li>Priority calls clear the channel immediately</li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- Slide 8: Priority Calls -->
+    <section class="slide p-16 col" style="background-color: #0f172a; color: #f1f5f9;">
+        <h2 class="mb-6" style="color: #38bdf8;">Priority Call Hierarchy</h2>
+        <div class="fill-height">
+            <ol class="text-lg" style="color: #cbd5e1;">
+                <li>Officer Down or Targeted Officer Violence</li>
+                <li>Robberies With Hostages</li>
+                <li>Gang/Criminal Organization War</li>
+                <li>Civilian Lives in Danger (Mugging, Harassment)</li>
+                <li>Traffic Stops and Other Low Priority Calls</li>
+            </ol>
+        </div>
+    </section>
+
+    <!-- Slide 9: Evidence Procedures -->
+    <section class="slide p-16 col" style="background-color: #0f172a; color: #f1f5f9;">
+        <h2 class="mb-4" style="color: #38bdf8;">Evidence Procedures</h2>
+        <p class="text-lg mb-4" style="color: #cbd5e1;"><strong>Collection Methods:</strong></p>
+        <ul class="text-lg" style="color: #cbd5e1;">
+            <li>Photograph scene, pockets, and stashes with phone/camera</li>
+            <li>Collect bullet shells, blood, and fingerprints in evidence bags</li>
+            <li>Create MDT draft before processing suspects</li>
+            <li>Post evidence in #evidence-photo thread with descriptions</li>
+        </ul>
+    </section>
+
+    <!-- Slide 10: Detention vs Arrest -->
+    <section class="slide p-16 col" style="background-color: #0f172a; color: #f1f5f9;">
+        <h2 class="mb-6" style="color: #38bdf8;">Detention vs Arrest</h2>
+        <div class="row gap-lg fill-height">
+            <div class="fill-width" style="background-color: #1e293b; color: #f1f5f9; padding: 2rem; border-radius: 8px;">
+                <h3 style="color: #38bdf8;">Detention</h3>
+                <p style="color: #cbd5e1;">Based on reasonable suspicion. Brief holding for questioning. Can apply restraints if flight risk exists.</p>
+            </div>
+            <div class="fill-width" style="background-color: #1e293b; color: #f1f5f9; padding: 2rem; border-radius: 8px;">
+                <h3 style="color: #38bdf8;">Arrest</h3>
+                <p style="color: #cbd5e1;">Based on probable cause. Inform of reason immediately. Read Miranda rights before questioning.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Slide 11: Miranda Rights -->
+    <section class="slide p-16 col" style="background-color: #0f172a; color: #f1f5f9;">
+        <h2 class="mb-4" style="color: #38bdf8;">Miranda Rights</h2>
+        <p class="text-lg mb-6" style="color: #94a3b8;">Must read before any interrogation:</p>
+        <p class="text-lg" style="color: #cbd5e1;">
+            "You have the right to remain silent. Anything you say can and will be used against you in court. You have the right to an attorney. If you cannot afford one, the State of San Andreas shall appoint you one."
+        </p>
+        <p class="text-sm mt-6" style="color: #94a3b8;">Legal requirement: Failure to comply violates 5th Amendment protections</p>
+    </section>
+
+    <!-- Slide 12: Search and Seizure -->
+    <section class="slide p-16 col" style="background-color: #0f172a; color: #f1f5f9;">
+        <h2 class="mb-6" style="color: #38bdf8;">Search and Seizure</h2>
+        <p class="text-lg mb-4" style="color: #cbd5e1;"><strong>Valid Search Grounds:</strong></p>
+        <ul class="text-lg" style="color: #cbd5e1;">
+            <li>Consent from individual or property owner</li>
+            <li>Probable cause to believe evidence exists</li>
+            <li>Warrant approved by judge</li>
+            <li>Image proof must be taken before search begins</li>
+        </ul>
+    </section>
+
+    <!-- Slide 13: Warrant Types -->
+    <section class="slide p-16 col" style="background-color: #0f172a; color: #f1f5f9;">
+        <h2 class="mb-6" style="color: #38bdf8;">Types of Warrants</h2>
+        <div class="fill-height">
+            <ul class="text-lg" style="color: #cbd5e1;">
+                <li><strong style="color: #38bdf8;">Arrest Warrant</strong> - Custody for previous crime (7-day validity)</li>
+                <li><strong style="color: #38bdf8;">Search Warrant</strong> - Search specific property (14-day validity)</li>
+                <li><strong style="color: #38bdf8;">Raid/No-Knock Warrant</strong> - Seize all illegal items (7-day validity)</li>
+                <li><strong style="color: #38bdf8;">Vehicle Seizure</strong> - Impound vehicle used in crimes</li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- Slide 14: Equipment Rules -->
+    <section class="slide p-16 col" style="background-color: #0f172a; color: #f1f5f9;">
+        <h2 class="mb-6" style="color: #38bdf8;">Equipment Rules</h2>
+        <div class="fill-height">
+            <ul class="text-lg" style="color: #cbd5e1;">
+                <li>Carry only required equipment - minimize what criminals can confiscate</li>
+                <li>Heavy gear (diving equipment, evidence bags) stored in vehicle trunk</li>
+                <li>NEVER provide armory items - instant termination for corruption</li>
+                <li>Keep weapon locked in holster at all times</li>
+                <li>Treat every firearm as loaded and ready to fire</li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- Slide 15: Emergency Response -->
+    <section class="slide p-16 col" style="background-color: #0f172a; color: #f1f5f9;">
+        <h2 class="mb-6" style="color: #38bdf8;">Emergency Response Protocol</h2>
+        <div class="fill-height">
+            <ul class="text-lg" style="color: #cbd5e1;">
+                <li>Same traffic rules apply to emergency vehicles on/off duty</li>
+                <li>Use lights and sirens to alert motorists and pedestrians</li>
+                <li>Honk and clear intersections safely before proceeding</li>
+                <li>Never assume right-of-way - verify intersection is clear</li>
+                <li>Officer responsibility to ensure safe emergency vehicle operation</li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- Slide 16: Traffic Stop -->
+    <section class="slide p-16 col" style="background-color: #0f172a; color: #f1f5f9;">
+        <h2 class="mb-6" style="color: #38bdf8;">Traffic Stop Procedure</h2>
+        <div class="fill-height">
+            <ul class="text-lg" style="color: #cbd5e1;">
+                <li>Valid reasons: Traffic violation, vehicle code violation, BOLO match</li>
+                <li>Get behind vehicle, activate lights and sirens</li>
+                <li>Call out stop on radio with description and location</li>
+                <li>Approach from passenger side after exiting</li>
+                <li>Request license, registration, ask questions, and complete stop</li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- Slide 17: Felony Stop -->
+    <section class="slide p-16 col" style="background-color: #0f172a; color: #f1f5f9;">
+        <h2 class="mb-6" style="color: #38bdf8;">Felony Stop Procedure</h2>
+        <div class="fill-height">
+            <ul class="text-lg" style="color: #cbd5e1;">
+                <li>Form V-shaped positioning (2-3 units minimum)</li>
+                <li>Maintain 2 car lengths distance, activate takedown lights</li>
+                <li>Draw firearm, take cover behind cruiser doors</li>
+                <li>Give clear verbal commands step by step</li>
+                <li>Perform vicinity search and clear vehicle</li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- Slide 18: Vehicle Pursuit -->
+    <section class="slide p-16 col" style="background-color: #0f172a; color: #f1f5f9;">
+        <h2 class="mb-4" style="color: #38bdf8;">Vehicle Pursuit Protocol</h2>
+        <p class="text-lg mb-4" style="color: #cbd5e1;"><strong>10-80 Call Requirements:</strong></p>
+        <ul class="text-lg" style="color: #cbd5e1;">
+            <li>Describe vehicle: make, model, color, occupants, license plate</li>
+            <li>Update position, street names, and direction every few seconds</li>
+            <li>Maintain 2 car length distance between pursuing vehicles</li>
+            <li>Last unit assists accidents before rejoining pursuit</li>
+        </ul>
+    </section>
+
+    <!-- Slide 19: Foot Pursuit -->
+    <section class="slide p-16 col" style="background-color: #0f172a; color: #f1f5f9;">
+        <h2 class="mb-6" style="color: #38bdf8;">Foot Pursuit Guidelines</h2>
+        <div class="fill-height">
+            <ul class="text-lg" style="color: #cbd5e1;">
+                <li>Describe suspect: clothing, build, height, visible weapons</li>
+                <li>Update location, landmarks, direction every few seconds</li>
+                <li>Maintain safe tactical distance - avoid direct confrontation</li>
+                <li>Wait for backup and coordinate movement when possible</li>
+                <li>Never risk life or public safety to maintain visual contact</li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- Slide 20: Breaching Operations -->
+    <section class="slide p-16 col" style="background-color: #0f172a; color: #f1f5f9;">
+        <h2 class="mb-6" style="color: #38bdf8;">Breaching Operations</h2>
+        <div class="fill-height">
+            <ul class="text-lg" style="color: #cbd5e1;">
+                <li>Establish perimeter and block all exits before breaching</li>
+                <li>Select qualified officers and set operation pace</li>
+                <li>"Slow is smooth, smooth is fast" - do not panic</li>
+                <li>Order suspects to surrender with calm but dominant tone</li>
+                <li>Avoid stacking near vulnerable points or windows</li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- Slide 21: Clearing Structures -->
+    <section class="slide p-16 col" style="background-color: #0f172a; color: #f1f5f9;">
+        <h2 class="mb-6" style="color: #38bdf8;">Structure Clearing</h2>
+        <div class="fill-height">
+            <ul class="text-lg" style="color: #cbd5e1;">
+                <li>Officers shout their path and sector assignments</li>
+                <li>Primary breacher clears entry (fatal funnel) first</li>
+                <li>Officers assign themselves to different directions</li>
+                <li>Do not fall back or stop at fatal funnel</li>
+                <li>Sweep entire structure and eliminate hostiles</li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- Slide 22: Closing Statement -->
+    <section class="slide p-16 col center" style="background: linear-gradient(135deg, #000000 0%, #0a0e27 50%, #1a1f3a 100%); color: #e0e7ff; position: relative;">
+        <div style="position: absolute; top: 0; right: 0; width: 300px; height: 300px; background: radial-gradient(circle, rgba(59, 130, 243, 0.15) 0%, transparent 70%); border-radius: 50%;"></div>
+        <div style="position: relative; z-index: 1;">
+            <h2 class="text-4xl mb-8" style="color: #60a5fa;">TRAINING COMPLETE</h2>
+            <div class="accent-line"></div>
+            <p class="text-xl mb-4" style="color: #c7d2fe;">Review this guide frequently to prepare for assessment and evaluation</p>
+            <p class="text-lg mb-6" style="color: #c7d2fe;">Contact the FTO Department with any questions</p>
+            <div class="divider"></div>
+            <p class="text-sm mt-8" style="color: #818cf8;">SASP Department of Public Safety - Serving Since 1887</p>
+            <p class="text-sm mt-4" style="color: #f43f5e; font-weight: 600; letter-spacing: 2px;">CREATED BY CHRIS REDFIELD</p>
+        </div>
+    </section>
+
+</body>
+</html>
